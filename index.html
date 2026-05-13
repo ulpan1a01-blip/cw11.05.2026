@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Planets | Earth</title>
+  <style>
+    body {
+      background-color: #070724;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+      background-size: 50px 50px;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+      margin-bottom: 60px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+    nav a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+    nav a.active, nav a:hover {
+      color: #ffffff;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .planet-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .planet-image {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4158D0, #C850C0, #FFCC70);
+      box-shadow: 0 0 40px rgba(65, 88, 208, 0.4);
+      transition: transform 0.5s ease;
+    }
+
+    .planet-info h1 {
+      font-size: 64px;
+      text-transform: uppercase;
+      margin: 0 0 20px 0;
+      letter-spacing: 2px;
+    }
+    .planet-description {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      min-height: 100px;
+    }
+    .source {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 40px;
+    }
+    .source a {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .tab-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 15px 25px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0;
+      transition: 0.3s;
+      display: flex;
+    }
+    .tab-btn span {
+      color: rgba(255, 255, 255, 0.5);
+      margin-right: 25px;
+    }
+    .tab-btn.active {
+      background-color: #6d28d9;
+      border-color: #6d28d9;
+    }
+    .tab-btn:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 60px;
+    }
+    .stat-card {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      text-transform: uppercase;
+    }
+    .stat-label {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: -1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">The Planets</div>
+    <nav>
+      <a href="#">Mercury</a>
+      <a href="#">Venus</a>
+      <a href="#" class="active">Earth</a>
+      <a href="#">Mars</a>
+      <a href="#">Jupiter</a>
+      <a href="#">Saturn</a>
+      <a href="#">Uranus</a>
+      <a href="#">Neptune</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    
+    <div class="planet-display">
+      <div class="planet-image" id="planetImg"></div>
+    </div>
+
+    <div class="planet-info">
+      <h1 id="planetName">Earth</h1>
+      <p class="planet-description" id="planetText">
+        Загрузка данных...
+      </p>
+      <div class="source">
+        Source : <a href="https://api.le-systeme-solaire.net/rest/bodies/" target="_blank">Wikipedia</a>
+      </div>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="overview"><span>01</span> Overview</button>
+        <button class="tab-btn" data-tab="structure"><span>02</span> Internal Structure</button>
+        <button class="tab-btn" data-tab="geology"><span>03</span> Surface Geology</button>
+      </div>
+    </div>
+
+  </main>
+
+  <section class="stats-container">
+    <div class="stat-card">
+      <div class="stat-label">Rotation Time</div>
+      <div class="stat-value">0.99 Days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Revolution Time</div>
+      <div class="stat-value">365.26 Days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Radius</div>
+      <div class="stat-value">6,371 KM</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Average Temp.</div>
+      <div class="stat-value">16°C</div>
+    </div>
+  </section>
+
+  <script>
+    const earthData = {
+      name: "Earth",
+      overview: {
+        text: "Third planet from the Sun and the only known planet to harbor life. About 29.2% of Earth's surface is land with remaining 70.8% is covered with water. Earth's distance from the Sun, physical properties and geological history have allowed life to evolve and thrive.",
+        gradient: "radial-gradient(circle at 30% 30%, #4158D0, #C850C0, #FFCC70)"
+      },
+      structure: {
+        text: "Earth's interior, like that of the other terrestrial planets, is divided into layers by their chemical or physical properties. The crust is an outer silicate solid, underlaid by a highly viscous solid mantle, a liquid outer core, and a solid iron inner core.",
+        gradient: "radial-gradient(circle at 50% 50%, #FF416C, #FF4B2B)"
+      },
+      geology: {
+        text: "The total surface area of Earth is about 510 million km2. The continental crust consists of lower-density rock such as granite, whereas the oceanic crust consists of higher-density basaltic rock. ทบ Mountains, volcanoes, and valleys shape its look.",
+        gradient: "radial-gradient(circle at 70% 30%, #11998e, #38ef7d)"
+      }
+    };
+
+    const planetTextEl = document.getElementById("planetText");
+    const planetImgEl = document.getElementById("planetImg");
+    const buttons = document.querySelectorAll(".tab-btn");
+
+    function updateTab(tabName) {
+      planetTextEl.innerText = earthData[tabName].text;
+      planetImgEl.style.background = earthData[tabName].gradient;
+      planetImgEl.style.transform = "rotate(" + (tabName === 'overview' ? 0 : tabName === 'structure' ? 120 : 240) + "deg)";
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", (e) => {
+        document.querySelector(".tab-btn.active").classList.remove("active");
+        button.classList.add("active");
+        const selectedTab = button.getAttribute("data-tab");
+        updateTab(selectedTab);
+      });
+    });
+
+    updateTab("overview");
+  </script>
+</body>
+</html>
